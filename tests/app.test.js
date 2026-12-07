@@ -47,7 +47,7 @@ describe('movie API', () => {
       .send({ previousFilms: ['The Lives of Others'] });
 
     const requestOptions = fakeClient.responses.create.mock.calls[0][0];
-    expect(requestOptions.model).toBe('gpt-5-nano-2025-08-07');
+    expect(requestOptions.model).toBe('gpt-6-luna');
     expect(requestOptions.input).toBe('Suggest one good film for me to watch.');
     expect(requestOptions.instructions).toContain('Do not suggest: The Lives of Others');
   });
@@ -149,7 +149,7 @@ describe('movie API', () => {
   it('allows the configured frontend origin and credentials', async () => {
     const app = createApp({ openaiClient: createFakeClient() });
     const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
-
+    
     const response = await request(app)
       .get('/')
       .set('Origin', frontendUrl);
