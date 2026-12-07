@@ -166,7 +166,7 @@ function createApp({ openaiClient } = {}) {
 
     try {
       const response = await client.responses.create({
-        model: 'gpt-5-nano-2025-08-07',
+        model: 'gpt-6-luna',
         instructions: `You are an experienced film critic and MUST respond ONLY with valid JSON, nothing else.
           Return a highly-regarded film that is lesser-known by general audiences.
           Include: title, year, director, main actors (comma-separated) and a spoiler-free summary.
@@ -226,7 +226,7 @@ function createApp({ openaiClient } = {}) {
 
     try {
       const response = await client.responses.create({
-        model: 'gpt-5-nano-2025-08-07',
+        model: 'gpt-6-luna',
         instructions: `You are an experienced film critic and MUST respond ONLY with valid JSON, nothing else.
           Include: title, year, director, main actors (comma-separated) and a spoiler-free summary.
           
